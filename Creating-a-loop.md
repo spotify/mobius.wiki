@@ -214,7 +214,7 @@ Success!
 In this case we merely printed the error to the screen, but you can imagine the effect handler doing something more sophisticated, maybe flashing a light, playing a sound effect, or reporting the error to a server.
 
 ## Using DataEnum and AutoValue
-When using Mobius you usually want to use a bit more expressive type for out Model, Event, and Effect classes than ints and enums (see {DOCLINKS}). Our example with a counter is quite simple, so using more expressive types wouldn’t really help making things easier to understand.
+When using Mobius you usually want to use a bit more expressive type for out Model, Event, and Effect classes than just ints and enums. Our example with a counter is quite simple, so using more expressive types wouldn’t really help making things easier to understand.
 
 Because the counter is a simple example, and because DataEnum and AutoValue are recommended when defining Model, Events, and Effects, we’ll modify the counter to show the basics of DataEnum and AutoValue usage.
 
