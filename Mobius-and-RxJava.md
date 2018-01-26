@@ -1,4 +1,4 @@
-The primary use case for RxJava in Mobius is to execute effects, but because both are reactive frameworks, they play quite well together. Since the update function in Mobius deals with keeping track of state and deciding what should happen when, you can remove a lot of such logic from your Observable chains. In a sense, Mobius can help you deal with state and state transitions in RxJava.
+The primary use case for RxJava in Mobius is to execute effects, but because both are reactive frameworks, they play quite well together in general. Since the update function in Mobius deals with keeping track of state and deciding what should happen when, you can remove a lot of such logic from your Observable chains. In a sense, Mobius can help you deal with state and state transitions in RxJava.
 
 For example, search-as-you-type is complicated to do with RxJava. Every time the text changes, you send a request to the backend:
 
