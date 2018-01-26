@@ -75,7 +75,7 @@ In this example we’re storing state using the regular state restore mechanism 
 
 Most of this isn’t particularly strange or unexpected, but there is one part we’ve left out: `this::connectViews`.
 
-The argument to `MobiusLoop.Controller.connect(...)` is actually a `Connectable`, the same interface that we used for event handlers earlier. However this one is a `Connectable<M, E>` instead of a `Connectable<F, E>` - in other words, it receives Models instead of Effects. We implement it in a way similar to how we implemented the effect handler:
+The argument to `MobiusLoop.Controller.connect(...)` is actually a `Connectable`, the same interface that we used for effect handlers earlier. However this one is a `Connectable<M, E>` instead of a `Connectable<F, E>` - in other words, it receives Models instead of Effects. We implement it in a way similar to how we implemented the effect handler:
 
 ```java
 private Connection<MyModel> connectViews(Consumer<MyEvent> eventConsumer) {
