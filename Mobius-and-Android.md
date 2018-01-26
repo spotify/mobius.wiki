@@ -71,7 +71,7 @@ public void onSaveInstanceState(@NonNull Bundle outState) {
 }
 ```
 
-In this example we’re simple storing state using the regular state restore mechanism of Android, but you could just as well use ViewModel (from Android Architecture Components) or any other mechanism to keep track of model objects during configuration changes.
+In this example we’re storing state using the regular state restore mechanism of Android, but you could just as well use ViewModel (from Android Architecture Components) or any other mechanism to keep track of model objects during configuration changes.
 
 Most of this isn’t particularly strange or unexpected, but there is one part we’ve left out: `this::connectViews`.
 
