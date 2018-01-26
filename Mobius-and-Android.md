@@ -104,7 +104,7 @@ And that’s it: a new MobiusLoop gets created whenever the Fragment starts, and
 ## Using RxJava with `MobiusLoop.Controller`
 Just like RxJava helped us with effect handlers, it can also make our life easier when connecting a UI. Both the effect handlers and the UI that you connect to `MobiusLoop.Controller` use the same interface, so all utilities for `Connectables` can be used here, too. When it comes to RxJava, we have `RxConnectables` that enable us to turn an `Observable` transformer into a `Connectable`.
 
-Using (rxbinding)[https://github.com/JakeWharton/RxBinding] makes implementing `connectViews` a very nice experience. The connectViews we had before will now look like this:
+Using [rxbinding](https://github.com/JakeWharton/RxBinding) makes implementing `connectViews` a very nice experience. The connectViews we had before will now look like this:
 
 ```java
 public Observable<MyEvent> connectViews(Observable<MyModel> models) {
