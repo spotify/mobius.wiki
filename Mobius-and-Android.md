@@ -17,7 +17,7 @@ MobiusLoop.Factory<MyModel, MyEvent, MyEffect> loopFactory =
 
 In this example we hook up the loop factory to a Fragment, but the same pattern applies for other Android components with a lifecycle. We will create a `MobiusLoop.Controller` to help us control the lifecycle of loops, which you normally do by calling `Mobius.controller(...)`.
 
-However since we are connecting but in order to get model callbacks on the UI thread we’ll use and in order to and it is located in the mobius-android module. Create it like this:
+However in order to get model callbacks on the UI thread we’ll use `MobiusAndroid.controller()` instead. You can find it in the mobius-android module and create it like this:
 
 ```java
 MobiusLoop.Controller<MyModel, MyEvent> controller =
