@@ -24,3 +24,5 @@
 - [Immutability](Immutability)
 - [Models](Defining-Models)
 - [Events and Effects](Defining-Events-and-Effects)
+
+[Prior Art](Prior_Art)
