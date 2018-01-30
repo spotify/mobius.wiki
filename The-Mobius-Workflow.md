@@ -330,4 +330,4 @@ This is where you start breaking up your UI into tasks. If your UI is simple, yo
 Now that you’ve defined your different tasks, you can group them together to create user stories that you can add to your project tracking tool. This process works whether you use Scrum, Kanban or any other agile (or even waterfall) process framework since it produces a list of the work that needs to happen, but it lets you decide how to manage the building process the way you like. Furthermore, you can use the tasks that you’ve made to identify dependencies you may have on other work that needs to be dealt with before you start.
 
 ## Step 4: Build it
-Time to write some more code! Check out the getting started guide for examples on how to build effect handlers and connect your UI to Mobius.
+Time to write some more code! Check out the [getting started guide](Creating-a-loop) for examples on how to build effect handlers and connect your UI to Mobius.
