@@ -5,18 +5,18 @@ Mobius is a functional reactive framework for managing state evolution and side-
 The latest version of Mobius is available through Maven Central (LATEST_RELEASE below is
 ![latest not found](https://img.shields.io/maven-central/v/com.spotify.mobius/mobius-core.svg)):
  
-    com.spotify.mobius:mobius-core:CURRENT_VERSION
-    com.spotify.mobius:mobius-test:CURRENT_VERSION
-    com.spotify.mobius:mobius-extras:CURRENT_VERSION
-    com.spotify.mobius:mobius-rx:CURRENT_VERSION
-    com.spotify.mobius:mobius-rx2:CURRENT_VERSION
-    com.spotify.mobius:mobius-android:CURRENT_VERSION
+    com.spotify.mobius:mobius-core:LATEST_RELEASE
+    com.spotify.mobius:mobius-test:LATEST_RELEASE
+    com.spotify.mobius:mobius-extras:LATEST_RELEASE
+    com.spotify.mobius:mobius-rx:LATEST_RELEASE
+    com.spotify.mobius:mobius-rx2:LATEST_RELEASE
+    com.spotify.mobius:mobius-android:LATEST_RELEASE
 
 ### mobius-core
 This is the core of Mobius, which all other modules depend on. It is a pure Java library that is completely self-contained. This is the only module that you need when using Mobius, because the others are optional extensions to the core.
 
 ### mobius-test
-The test module contains utilities that help you write test for Mobius applications. It should only be used as a test dependency.
+The test module contains utilities that help you write tests for Mobius applications. It should only be used as a test dependency.
 
 ### mobius-extras
 The extras module contains utilities and classes that help reducing boilerplate for some more advanced usage patterns (for example, nested update functions).

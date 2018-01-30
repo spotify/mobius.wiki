@@ -82,7 +82,7 @@ static Next<Integer, Effect> update(int model, Event event) {
 }
 ```
 
-Consider Next to be an object that describes "what should happen next". Therefore, the complete update function describes: "given a certain model and an event, what should happen next?" This is what we mean when we say that the code in the update function is declarative; the update function only declares what is supposed to occur, but it doesn't make it occur.
+Consider Next to be an object that describes "what should happen next". Therefore, the complete update function describes: "given a certain model and an event, what should happen next?" This is what we mean when we say that the code in the update function is declarative: the update function only declares what is supposed to occur, but it doesn't make it occur.
 
 Let's now change the less-than-zero case so that instead of returning the current model, it declares that an error should be reported:
 
@@ -138,7 +138,7 @@ static Connection<Effect> effectHandler(Consumer<Event> eventConsumer) {
 }
 ```
 
-The effect handler gets connected to the loop by the framework when the loop starts. When connecting, the handler must create a new Connection that Mobius use to send effect objects to the effect handler. The event consumer is used for sending events back to the update function, however it is important that the handler respects the `dispose()` call. This means that when dispose`()` is called, no more events may be sent to the event consumer. Furthermore, any resources associated with the connection should be released when the connection gets disposed.
+The effect handler gets connected to the loop by the framework when the loop starts. When connecting, the handler must create a new Connection that Mobius use to send effect objects to the effect handler. The event consumer is used for sending events back to the update function, however it is important that the handler respects the `dispose()` call. This means that when `dispose()` is called, no more events may be sent to the event consumer. Furthermore, any resources associated with the connection should be released when the connection gets disposed.
 
 In this case we had a very simple effect handler that doesn’t emit any events:
 
