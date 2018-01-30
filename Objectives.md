@@ -52,7 +52,7 @@ Mobius helps to achieve these kinds of tests through:
 
 - Testing utilities (see [UpdateSpec](../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/UpdateSpec.java) and [InitSpec](../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/InitSpec.java) especially) that make it convenient to write good outside-in tests.
 
-- A recommended workflow that includes writing business logic tests before implementing it. This helps ensure there is no coupling with the production code - since it hasn’t been written yet, it’s not possible to couple your tests to it.
+- A [recommended workflow](The-Mobius-Workflow) that includes writing business logic tests before implementing it. This helps ensure there is no coupling with the production code - since it hasn’t been written yet, it’s not possible to couple your tests to it.
 
 ## Concurrency and Ordering
 It is notoriously hard to write robust code when things can happen in any order, and in mobile apps, changes can come from the user, the system, or a backend service with no way of effectively controlling ordering.
