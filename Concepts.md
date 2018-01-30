@@ -10,7 +10,7 @@ A [Mobius loop](Mobius-Loop) is a part of an application, usually including a us
 ## Event
 Events occur in and around the loop and act as triggers for state-changing business logic, for example:
 
-- User actions in the UI, for example submitting a query by typing into a text field, clicking on a checkbox.
+- User actions in the UI, such as submitting a query by typing into a text field, or clicking on a checkbox.
 
 - Responses from backend services.
 
