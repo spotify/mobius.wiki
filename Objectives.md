@@ -50,7 +50,7 @@ Mobius helps to achieve these kinds of tests through:
 
 - Strong separation of concerns that enables writing small tests (in the sense of how much production code a test covers). Small tests are faster and more precise, and more likely to have a single responsibility.
 
-- Testing utilities (see [UpdateSpec](../../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/UpdateSpec.java) and [InitSpec](../../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/InitSpec.java) especially) that make it convenient to write good outside-in tests.
+- Testing utilities (see [UpdateSpec](../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/UpdateSpec.java) and [InitSpec](../blob/master/mobius-test/src/main/java/com/spotify/mobius/test/InitSpec.java) especially) that make it convenient to write good outside-in tests.
 
 - A recommended workflow that includes writing business logic tests before implementing it. This helps ensure there is no coupling with the production code - since it hasn’t been written yet, it’s not possible to couple your tests to it.
 
