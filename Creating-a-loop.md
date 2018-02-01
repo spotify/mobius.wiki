@@ -216,7 +216,7 @@ In this case we merely printed the error to the screen, but you can imagine the 
 ## Using DataEnum and AutoValue
 When using Mobius you usually want to use a bit more expressive type for out Model, Event, and Effect classes than just ints and enums. Our example with a counter is quite simple, so using more expressive types wouldn’t really help making things easier to understand.
 
-Because the counter is a simple example, and because DataEnum and AutoValue are recommended when defining Model, Events, and Effects, we’ll modify the counter to show the basics of DataEnum and AutoValue usage.
+Because the counter is a simple example, and because [DataEnum](https://github.com/spotify/dataenum) (Algebraic data types for Java) and [AutoValue](https://github.com/google/auto/tree/master/value) (Immutable value types for Java) are recommended when defining Model, Events, and Effects, we’ll modify the counter to show the basics of DataEnum and AutoValue usage.
 
 We start by defining our new Model, Event, and Effect types:
 
