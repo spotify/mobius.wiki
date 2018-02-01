@@ -16,3 +16,4 @@ Here's an unordered and incomplete list of related technologies, documents, talk
 - [Managing State with RxJava](https://www.youtube.com/watch?v=0IKHxjkgop4)
 - [MVI](http://hannesdorfmann.com/android/mosby3-mvi-1)
 - [Grox](https://github.com/groupon/grox)
+- [Presenter First](https://en.wikipedia.org/wiki/Presenter_first_(software_approach)) - similar to the Mobius Workflow.
