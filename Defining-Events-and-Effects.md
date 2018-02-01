@@ -54,7 +54,7 @@ This way you are only able to access fields that are available for each message,
 ## Java: DataEnum
 Java has support for creating a kind of "sealed class" (using inner classes and a private super constructor), but there is no mechanism for switching that is as easy to use as the when expression in Kotlin.
 
-To deal with this, we've created a companion library to Mobius called DataEnum (as in enum values with associated data). It is an annotation processor that generates a kind of "sealed classes" similar to the ones you have in Kotlin.
+To deal with this, we've created a companion library to Mobius called [DataEnum](https://github.com/spotify/dataenum) (as in enum values with associated data). It is an annotation processor that generates a kind of "sealed classes" similar to the ones you have in Kotlin.
 
 You define messages by creating an interface that looks like this:
 
