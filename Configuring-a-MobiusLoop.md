@@ -22,7 +22,7 @@ The builder enables us to configure the loop before we start it. It's an immutab
 Let's take a look at what you can configure in `MobiusLoop.Builder`:
 
 ### `init(...)`
-An init function resembles an update function, but it is only executed once when the loop starts (read in the [concepts guide about init](Concepts#Init) for details on why you might want to have an init function). The differences to update is that the init function doesn't get any event (you could say there is an implicit "the loop is starting" event) and that it returns a First instead of a Next. A First must contain a model, but apart from that the two classes are the same.
+An init function resembles an update function, but it is only executed once when the loop starts (read in the [concepts guide about init](Concepts#init-function) for details on why you might want to have an init function). The differences to update is that the init function doesn't get any event (you could say there is an implicit "the loop is starting" event) and that it returns a First instead of a Next. A First must contain a model, but apart from that the two classes are the same.
 
 ### `eventSource(...)`
 The `EventSource` of your program is supposed to be used for external events (see [Events in depth](Event) for more details).
