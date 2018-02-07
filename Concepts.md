@@ -7,6 +7,8 @@ A Mobius loop is a part of an application, usually including a user interface. I
 
 > A Mobius loop receives [Events](Event), which are passed to an [Update](Update) function. As a result of running the Update function, the [Model](Model) might change, and [Effects](Effect) might get dispatched. The Model can be observed by the user interface, and the Effects are received and executed by an [Effect Handler](Effect-Handler).
 
+'Pure' in the diagram refers to pure functions, functions whose output only depends on their inputs, and whose execution has no observable side effects. See [Pure vs Impure Functions](Pure-vs-Impure-Functions) for more details.
+
 ## Event
 Events occur in and around the loop and act as triggers for state-changing business logic, for example:
 
