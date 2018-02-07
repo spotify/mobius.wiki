@@ -19,7 +19,18 @@ MobiusLoop.Builder<Integer, Event, Effect> loopBuilder =
 
 The builder enables us to configure the loop before we start it. It's an immutable object, so it's therefore safe to share and reuse it to start several loops from the same configuration. If you pass it around as a dependency, consider upcasting it to `MobiusLoop.Factory`, which is the interface that contains only `startFrom(...)`. This enables dependents to start new loops but not create new configurations based on the old one.
 
-Let's take a look at what you can configure in `MobiusLoop.Builder`:
+Here's what you can configure in `MobiusLoop.Builder` - details of each item are described below:
+
+```java
+MobiusLoop<Model, Event, Effect> loop =
+        Mobius.loop(Example::update, effectHandler)
+            .init(Example::init)
+            .eventSource(Example::externalEvents)
+            .eventRunner(WorkRunners.singleThread())
+            .effectRunner(WorkRunners.fixedThreadPool(2))
+            .logger(SLF4JLogger.withTag("Example Feature"))
+            .startFrom(2);
+```
 
 ### `init(...)`
 An init function resembles an update function, but it is only executed once when the loop starts (read in the [concepts guide about init](Concepts#init-function) for details on why you might want to have an init function). The differences to update is that the init function doesn't get any event (you could say there is an implicit "the loop is starting" event) and that it returns a First instead of a Next. A First must contain a model, but apart from that the two classes are the same.
