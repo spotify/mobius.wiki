@@ -138,9 +138,9 @@ static Connection<Effect> effectHandler(Consumer<Event> eventConsumer) {
 }
 ```
 
-The effect handler gets connected to the loop by the framework when the loop starts. When connecting, the handler must create a new Connection that Mobius use to send effect objects to the effect handler. The event consumer is used for sending events back to the update function, however it is important that the handler respects the `dispose()` call. This means that when `dispose()` is called, no more events may be sent to the event consumer. Furthermore, any resources associated with the connection should be released when the connection gets disposed.
+The effect handler gets connected to the loop by the framework when the loop starts. When connecting, the handler must create a new [`Connection`](https://github.com/spotify/mobius/blob/master/mobius-core/src/main/java/com/spotify/mobius/Connection.java) that Mobius uses to send Effect objects to the Effect handler. The Event consumer is used for sending events back to the update function, however it is important that the handler respects the `dispose()` call. This means that when `dispose()` is called, no more events may be sent to the event consumer. Furthermore, any resources associated with the connection should be released when the connection gets disposed.
 
-In this case we had a very simple effect handler that doesn’t emit any events:
+In this case we have a very simple effect handler that doesn’t emit any events:
 
 ```java
 static Connection<Effect> effectHandler(Consumer<Event> eventConsumer) {
