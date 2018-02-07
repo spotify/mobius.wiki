@@ -21,7 +21,7 @@ static int update(int counter, Event event) {
 }
 ```
 
-We are now ready to create the loop:
+We are now ready to create the loop (don't let `beginnerLoop` put you off; there will be more complete examples soon):
 
 ```java
 MobiusLoop<Integer, Event, ?> loop =
