@@ -17,7 +17,7 @@ Let’s say that the following is the behaviour we want:
 
 It is certainly possible to solve this type of problem with RxJava, but designing such observable chains often end up requiring an in-depth understanding of RxJava, using very specific combinations of operators, and understanding which values will be emitted where and when.
 
-If you’re dealing with a problem that inherently is complex, Mobius won’t necessarily make it less complex. However since Mobius has a single synchronization point through which all events go (that is, the update function), you are usually able to express desired behaviours as rules by using DataEnum’s `map(...)` function and simple `if`-statements. These rules typically are easier to test a modify than a big RxJava chain, since it's just a pure function that describes them.
+If you’re dealing with a problem that inherently is complex, Mobius won’t necessarily make it less complex. However since Mobius has a single synchronization point through which all events go (that is, the update function), you are usually able to express desired behaviours as rules by using DataEnum’s `map(...)` function and simple `if`-statements. These rules typically are easier to test and modify than a big RxJava chain, since it's just a pure function that describes them.
 
 Let’s take a look at how the search-as-you-type behaviour can be implemented with Mobius. First we need our data objects:
 
