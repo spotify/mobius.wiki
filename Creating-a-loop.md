@@ -65,7 +65,7 @@ First we need to create a type for the effects. We only have one effect right no
 enum Effect { REPORT_ERROR_NEGATIVE }
 ```
 
-The update function is the only thing in Mobius that triggers effects, so we need to change the signature so that it can tell us that an effect is supposed to happen. In Mobius, the [`Next<M, F>`](https://github.com/spotify/mobius/blob/master/mobius-core/src/main/java/com/spotify/mobius/Next.java) class is utilized to dispatch effects and apply changes to the model. Let's start by changing the return type of the update function. The int we have used to keep track of the current value of the counter is usually referred to as the model object in Mobius, so we change that name too.
+The update function is the only thing in Mobius that triggers effects, so we need to change the signature so that it can tell us that an effect is supposed to happen. In Mobius, the [`Next<M, F>`](https://github.com/spotify/mobius/blob/master/mobius-core/src/main/java/com/spotify/mobius/Next.java) class (many Mobius types are parameterised with one or more of `M`, `E, `F`, for Model, Event and Effect respectively) is utilized to dispatch effects and apply changes to the model. Let's start by changing the return type of the update function. The int we have used to keep track of the current value of the counter is usually referred to as the model object in Mobius, so we change that name too.
 
 ```java
 static Next<Integer, Effect> update(int model, Event event) {
