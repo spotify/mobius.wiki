@@ -1,5 +1,7 @@
 Mobius is a functional reactive framework for managing state evolution and side-effects, with add-ons for connecting to Android UIs and RxJava Observables. It emphasizes separation of concerns, testability, and isolating stateful parts of the code.
 
+To learn more, start with reading the [Concepts](Concepts) overview.
+
 ## Modules
 
 The latest version of Mobius is available through Maven Central (LATEST_RELEASE below is
