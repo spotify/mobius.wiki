@@ -1,4 +1,4 @@
-This document is intended as a quick overview of the core concepts in Mobius.
+This document is intended as a quick overview of the core concepts in Mobius. The terms have detailed explanations in the Reference Guide section of the wiki, but it's best to familiarise yourself with this overview before going in depth.
 
 ## Mobius Loop
 A Mobius loop is a part of an application, usually including a user interface. In a Spotify context, there is usually one loop per feature such as “the album page”, “login flow”, etc., but a loop can also be UI-less and for instance be tied to the lifecycle of an application or a user session.
@@ -13,17 +13,15 @@ A Mobius loop is a part of an application, usually including a user interface. I
 Events occur in and around the loop and act as triggers for state-changing business logic, for example:
 
 - User actions in the UI, such as submitting a query by typing into a text field, or clicking on a checkbox.
-
 - Responses from backend services.
-
 - System events like changes in network availability.
 
-Events (denoted by type parameter `E` in code) in Mobius are implemented as [immutable](Immutability) data objects.
+Events in Mobius are implemented as [immutable](Immutability) data objects.
 
-Events often have different payloads, if any. So a `QueryUpdated` event almost certainly has the actual query string attached, whereas a `ClearHistory` event probably doesn’t need any payload. A `SearchResultReceived` event includes the response from the search backend, and so on.
+Events often have different payloads (or no payload). So a `QueryUpdated` event almost certainly has the actual query string attached, whereas a `ClearHistory` event probably doesn’t need any payload. A `SearchResultReceived` event includes the response from the search backend, and so on.
 
 ## Model
-The model (type parameter `M`) is an immutable representation of the loop’s state from a business logic perspective - that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
+The model is an immutable representation of the loop’s state from a business logic perspective - that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
 
 What’s presented in the UI should be derivable from the model, but it doesn’t have to be identical. So concatenated strings, formatted dates, etc., don’t need to be included in the model. Instead they can be calculated when the UI is updated.
 
@@ -33,15 +31,15 @@ What’s presented in the UI should be derivable from the model, but it doesn’
 Sometimes, you need to change or fetch information that currently isn’t in the Model (for example, data that resides in a backend service). You do this in Mobius with Effects. The term ‘Effect’ was chosen because it is similar to ‘side effect’.
 
 The word Effect has two meanings:
-- A description of something that should occur (when precision is required, we use the term "effect description"), and
 
+- A description of something that should occur (when precision is required, we use the term "effect description"), and
 - what actually occurs when the description gets executed (this is the real "effect", called "effect execution" when precision is required).
 
-We almost always mean effect descriptions when we use the word Effect. In code, Effects are instances of an immutable type referenced by type parameter `F`.
+We almost always mean effect descriptions when we use the word Effect. In code, Effects are instances of an immutable type. The difference between Events and Effects is that Events are external things that happen and are inputs to the Mobius loop, whereas Effects are outputs from the Mobius loop; things the loop wants to do in the outside world. 
 
 A common example of an Effect is sending a backend request. Even if this doesn’t mutate any state, it’s still an impure function as it involves a network call, and leads to different results depending on the network connection and the current state of the backend services.
 
-Similar to Events, Effects normally have different payloads depending on what they describe.
+Similar to Events, Effects normally have different payloads depending on what they describe. An `AttemptLogin` Effect would include a username and password, and an `UpdateAddress` effect would contain the new address data.
 
 ## Update Function
 This is the heart of a Mobius loop. It has the following signature:
@@ -57,7 +55,7 @@ The Update function is declarative, in the sense that it declares what should ha
 For each incoming Event, Mobius invokes the Update function and atomically changes the Model (if needed) before handling the next Event. This sequencing of Events, combined with the immutability of Events, Effects and Models, means that there are no data races.
 
 ## Init Function
-You frequently need to start things when initialising or resuming a view. This can entail firing off requests to load data, etc. It is solved by the Init function, which has the following signature:
+You frequently need to start things when initialising or resuming a Mobius loop. This can entail firing off requests to load data, etc. It is solved by the Init function, which has the following signature:
 
 ```java
 First<M, F> init(M model)
@@ -76,3 +74,7 @@ A common example of an Effect Handler task is to send a request to a backend ser
 Building user interfaces (not necessarily graphical) is what Mobius has been created to do, but UIs are optional. It's often a good idea to build a UI-less Mobius loop for managing the state evolution of something without a user interface.
 
 The primary way of connecting your UI to the business logic in the Update function is by observing Model changes. Each time the Model changes, the UI will get notified and can update its state accordingly. This means that the UI is similar to an Effect Handler, but consumes Models (not Effects) while still producing Events. Typically, parts of the Model will be bound to widgets ("views" in Android parlance) in the UI, so that a `boolean` field in the Model can enable or disable a button, etc.
+
+## Where Next?
+
+If you would like a hands-on example, take a look at the [Getting Started guide](Creating-a-loop), and if you prefer understanding more of the theory, then continue learning more about the [objectives](Objectives) of Mobius.
