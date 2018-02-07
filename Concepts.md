@@ -1,7 +1,7 @@
 This document is intended as a quick overview of the core concepts in Mobius.
 
 ## Mobius Loop
-A [Mobius loop](Mobius-Loop) is a part of an application, usually including a user interface. In a Spotify context, there is usually one loop per feature such as “the album page”, “login flow”, etc., but a loop can also be UI-less and for instance be tied to the lifecycle of an application or a user session.
+A Mobius loop is a part of an application, usually including a user interface. In a Spotify context, there is usually one loop per feature such as “the album page”, “login flow”, etc., but a loop can also be UI-less and for instance be tied to the lifecycle of an application or a user session.
 
 ![](https://github.com/spotify/mobius/wiki/mobius-diagram.png)
 
