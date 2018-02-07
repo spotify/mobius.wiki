@@ -28,7 +28,7 @@ MobiusLoop<Model, Event, Effect> loop =
             .eventSource(Example::externalEvents)
             .eventRunner(WorkRunners.singleThread())
             .effectRunner(WorkRunners.fixedThreadPool(2))
-            .logger(SLF4JLogger.withTag("Example Feature"))
+            .logger(SLF4JLogger.withTag("Example Loop"))
             .startFrom(2);
 ```
 
