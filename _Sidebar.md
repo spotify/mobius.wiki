@@ -22,6 +22,7 @@
 
 **Patterns**
 - [Immutability](Immutability)
+- [Pure vs Impure Functions](Pure-vs-Impure-Functions)
 - [Models](Defining-Models)
 - [Events and Effects](Defining-Events-and-Effects)
 
