@@ -29,7 +29,7 @@ MobiusLoop<Model, Event, Effect> loop =
             .eventRunner(WorkRunners.singleThread())
             .effectRunner(WorkRunners.fixedThreadPool(2))
             .logger(SLF4JLogger.withTag("Example Loop"))
-            .startFrom(2);
+            .startFrom(Model.createDefault());
 ```
 
 ### `init(...)`
