@@ -6,7 +6,9 @@ MobiusLoop<Model, Event, Effect> loop =
             .startFrom(2);
 ```
 
-The loop gets started by the call to `startFrom(...)`. If we don't call it, we instead get a `MobiusLoop.Builder<M, E, F>`:
+This means providing only the mandatory parameters of a [`MobiusLoop`](https://github.com/spotify/mobius/blob/master/mobius-core/src/main/java/com/spotify/mobius/MobiusLoop.java), and using default values for the rest. This section describes what the optional parameters are and how to configure them.
+
+Previously, we've immediately started the loop by the call to `startFrom(...)`. If we don't call it, we instead get a `MobiusLoop.Builder<M, E, F>`:
 
 ```java
 MobiusLoop.Builder<Integer, Event, Effect> loopBuilder =
@@ -15,7 +17,7 @@ MobiusLoop.Builder<Integer, Event, Effect> loopBuilder =
 
 (`RxMobius.loop()` also returns a `MobiusLoop.Builder<M, E, F>`)
 
-The builder enables us to configure the loop before we start it. It's an immutable object, so it's therefore safe to share and reuse it to start several loops from the same configuration. If you pass it around as a dependency, consider upcasting it to `MobiusLoop.Factory`, which is the interface that contains `startFrom(...)`. This enables dependents to start new loops but not create new configurations based on the old one.
+The builder enables us to configure the loop before we start it. It's an immutable object, so it's therefore safe to share and reuse it to start several loops from the same configuration. If you pass it around as a dependency, consider upcasting it to `MobiusLoop.Factory`, which is the interface that contains only `startFrom(...)`. This enables dependents to start new loops but not create new configurations based on the old one.
 
 Let's take a look at what you can configure in `MobiusLoop.Builder`:
 
