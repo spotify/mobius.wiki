@@ -120,7 +120,7 @@ static Next<Integer, Effect> update(int model, Event event) {
 
 That's it for the update function!
 
-Since we now have an effect, we need an Effect handler. When an Update function dispatches Effects, Mobius will automatically forward them to the Effect handler. It executes the Effects, making the declared things happen. An Effect Handler can be thought of as a loop segment that connects the Effect-dispatching part of the Update function with the Event-receiving part. An Effect Handler is a function from a [`Consumer<Event>`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/functions/Consumer.html) - the place where it should put generated Events - to a [`Connection<Effect>`](javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Connection.java) - the place where Mobius should put Effects, and where it can request shutdown.
+Since we now have an effect, we need an Effect handler. When an Update function dispatches Effects, Mobius will automatically forward them to the Effect handler. It executes the Effects, making the declared things happen. An Effect Handler can be thought of as a loop segment that connects the Effect-dispatching part of the Update function with the Event-receiving part. An Effect Handler is a function from a [`Consumer<Event>`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/functions/Consumer.html) - the place where it should put generated Events - to a [`Connection<Effect>`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Connection.html) - the place where Mobius should put Effects, and where it can request shutdown.
 
 The basic shape looks like this:
 
@@ -185,7 +185,14 @@ loop.dispatchEvent(UP);      // prints "2"
 loop.dispatchEvent(DOWN);    // prints "1"
 ```
 
-It prints the new error message, and we see that it still prints a zero. However, we would like to get only the error message, and not the current value of the counter. Fortunately Next enables us to say either that nothing should happen (no new model, no effects) or that we only want to dispatch some effects (no new model, but some effects). To do this you use `Next.noChange()` or `Next.dispatch(effects(...))` respectively. We don't make any changes to the model in the less-than-zero case, so let's change the update function to use `dispatch(effects(...))`:
+It prints the new error message, and we see that it still prints a zero. However, we would like to get only the error message, and not the current value of the counter. Fortunately [Next supports the following table](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Next.html):
+
+|            | Model changed             | Model unchanged        |
+|------------|---------------------------|------------------------|
+| Effects    | Next.next(model, effects) | Next.dispatch(effects) |
+| No Effects | Next.next(model)          | Next.noChange()        |
+
+This enables us to say either that nothing should happen (no new model, no effects) or that we only want to dispatch some effects (no new model, but some effects). To do this you use `Next.noChange()` or `Next.dispatch(effects(...))` respectively. We don't make any changes to the model in the less-than-zero case, so let's change the update function to use `dispatch(effects(...))`:
 
 ```java
 static Next<Integer, Effect> update(int model, Event event) {
