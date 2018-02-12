@@ -301,4 +301,4 @@ A typical loop might contain many effects that need to be handled, and they are 
 
 Luckily, asynchronicity and cleaning up is precisely what RxJava is good at!
 
-If you squint a bit, you might be able to tell that the effect handler resembles Observable transformers from RxJava. They are in fact compatible: the mobius-rx / mobius-rx2 modules contain utilities to convert to and from Observable transformers, so that you can use transformers as effect handlers. You’ll get some examples of this in the [next section](Configuring-a-MobiusLoop).
+If you squint a bit, you might be able to tell that the effect handler resembles Observable transformers from RxJava. They are in fact compatible: the mobius-rx / mobius-rx2 modules contain utilities to convert to and from Observable transformers, so that you can use transformers as effect handlers. You’ll get some examples of this in the [next section](Mobius-and-RxJava).
