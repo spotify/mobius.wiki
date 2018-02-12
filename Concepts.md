@@ -30,12 +30,9 @@ What’s presented in the UI should be derivable from the model, but it doesn’
 ## Effect
 Sometimes, you need to change or fetch information that currently isn’t in the Model (for example, data that resides in a backend service). You do this in Mobius with Effects. The term ‘Effect’ was chosen because it is similar to ‘side effect’.
 
-The word Effect has two meanings:
+'Effect' in Mobius is a *description* of a desired impure function invocation, not the invocation itself. You can think of it as a statement that "I want to send a search request with the query string 'foo'", and not than an invocation of `api.search("foo")`. We sometimes distinguish between Effect description (immutable messages) and Effect execution (making the desired Effect actually happen).
 
-- A description of something that should occur (when precision is required, we use the term "effect description"), and
-- what actually occurs when the description gets executed (this is the real "effect", called "effect execution" when precision is required).
-
-We almost always mean effect descriptions when we use the word Effect. In code, Effects are instances of an immutable type. The difference between Events and Effects is that Events are external things that happen and are inputs to the Mobius loop, whereas Effects are outputs from the Mobius loop; things the loop wants to do in the outside world. 
+The difference between Events and Effects is that Events are external things that happen and are inputs to the Mobius loop, whereas Effects are outputs from the Mobius loop; things the loop wants to do in the outside world. 
 
 A common example of an Effect is sending a backend request. Even if this doesn’t mutate any state, it’s still an impure function as it involves a network call, and leads to different results depending on the network connection and the current state of the backend services.
 
