@@ -120,7 +120,9 @@ static Next<Integer, Effect> update(int model, Event event) {
 
 That's it for the update function!
 
-Since we now have an effect, we need an effect handler. When an Update function dispatches Effects, Mobius will automatically forward them to the Effect handler. It executes the Effects, making the declared things happen. The basic shape of the effect handler looks like this ([Consumer](https://github.com/spotify/mobius/blob/master/mobius-core/src/main/java/com/spotify/mobius/functions/Consumer.java) is something that can accept things of a certain type - so you can push Events to a `Consumer<Event>`):
+Since we now have an effect, we need an Effect handler. When an Update function dispatches Effects, Mobius will automatically forward them to the Effect handler. It executes the Effects, making the declared things happen. An Effect Handler can be thought of as a loop segment that connects the Effect-dispatching part of the Update function with the Event-receiving part. An Effect Handler is a function from a [`Consumer<Event>`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/functions/Consumer.html) - the place where it should put generated Events - to a [`Connection<Effect>`](javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Connection.java) - the place where Mobius should put Effects, and where it can request shutdown.
+
+The basic shape looks like this:
 
 ```java
 static Connection<Effect> effectHandler(Consumer<Event> eventConsumer) {
