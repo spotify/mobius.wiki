@@ -35,11 +35,13 @@ public abstract class Model {
 interface Event_datenum {
   dataenum_case TextChanged(String text);
   dataenum_case SearchResult(String query, Result result);
+  dataenum_case SearchError(String query);
 }
 
 @DataEnum
 interface Effect_datenum {
   dataenum_case SearchRequest(String query);
+  dataenum_case ShowErrorMessage(String message);
 }
 ```
 
@@ -80,6 +82,25 @@ static Next<Model, Effect> update(Model model, Event event) {
         return next(model.toBuilder()
             .result(searchResult.result())
             .build());
+      },
+
+      searchError -> { 
+        // ignore search errors if we're not waiting for anything,
+        // this allows us to drop errors if we already have a response to 
+        // the query we're after.
+        if (!model.waitingForResult()) {
+          return noChange();
+        }
+
+        // if the query matches the model query, we need to tell the
+        // user. 
+        if (model.query().equals(searchError.query())) {
+          return dispatch(effects(Effects.showErrorMessage("search request failed")));
+        }
+        
+        // otherwise, just ignore the error, there are other requests in
+        // flight that may succeed.
+        return noChange();
       }
   );
 }
