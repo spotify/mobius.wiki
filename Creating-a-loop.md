@@ -185,7 +185,7 @@ loop.dispatchEvent(UP);      // prints "2"
 loop.dispatchEvent(DOWN);    // prints "1"
 ```
 
-It prints the new error message, and we see that it still prints a zero. However, we would like to get only the error message, and not the current value of the counter. Fortunately [Next supports the following table](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Next.html):
+It prints the new error message, and we see that it still prints a zero. However, we would like to get only the error message, and not the current value of the counter. Fortunately [Next](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Next.html) has the following four static factory methods:
 
 |            | Model changed             | Model unchanged        |
 |------------|---------------------------|------------------------|
