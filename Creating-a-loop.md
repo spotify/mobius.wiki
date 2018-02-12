@@ -4,7 +4,7 @@ Let's build a simple "hello world" in Mobius. We'll create a simple counter that
 enum Event { UP, DOWN }
 ```
 
-When we get the up event, the counter should increase, and when we get the down event, it should decrease. To make the example slightly more interesting, let's say that you shouldn't be able to make the counter go negative. Let's write an update function that describes this behaviour:
+When we get the up event, the counter should increase, and when we get the down event, it should decrease. To make the example slightly more interesting, let's say that you shouldn't be able to make the counter go negative. Let's write a simplified update function that describes this behaviour ('simplified' in the sense of not supporting Effects - we'll get back to that later!):
 
 ```java
 static int update(int counter, Event event) {
@@ -21,7 +21,7 @@ static int update(int counter, Event event) {
 }
 ```
 
-We are now ready to create the loop (don't let `beginnerLoop` put you off; there will be more complete examples soon):
+We are now ready to create the simplified loop:
 
 ```java
 MobiusLoop<Integer, Event, ?> loop =
