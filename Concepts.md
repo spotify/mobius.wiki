@@ -47,9 +47,9 @@ Next<M, F> update(M model, E event)
 
 Picking that apart, the method takes a Model with the current state and an Event, and returns a `Next` object. The `Next` object may contain a new Model if the state should be changed for the next Update invocation, and always has a (possibly empty) set of Effects that should be triggered. Update functions must be pure.
 
-The Update function is declarative, in the sense that it declares what should happen, but doesn’t actually do anything itself.
+The Update function is declarative, in the sense that it declares what should happen, but doesn’t actually do anything itself. It returns a `Next` that describes the desired changes - possibly a new Model, and possibly some Effects that should be executed - but actually changing the Model and executing the Effects happens elsewhere.
 
-For each incoming Event, Mobius invokes the Update function and atomically changes the Model (if needed) before handling the next Event. This sequencing of Events, combined with the immutability of Events, Effects and Models, means that there are no data races.
+For each incoming Event, Mobius invokes the Update function and atomically changes the Model (if needed) before handling the next Event. This sequencing of Events, combined with the immutability of Events, Effects and Models, means that there are no data races in the loop itself.
 
 ## Init Function
 You frequently need to start things when initialising or resuming a Mobius loop. This can entail firing off requests to load data, etc. It is solved by the Init function, which has the following signature:
