@@ -187,10 +187,10 @@ loop.dispatchEvent(DOWN);    // prints "1"
 
 It prints the new error message, and we see that it still prints a zero. However, we would like to get only the error message, and not the current value of the counter. Fortunately [Next](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/Next.html) has the following four static factory methods:
 
-|            | Model changed             | Model unchanged        |
-|------------|---------------------------|------------------------|
-| Effects    | Next.next(model, effects) | Next.dispatch(effects) |
-| No Effects | Next.next(model)          | Next.noChange()        |
+|                | Model changed             | Model unchanged        |
+|----------------|---------------------------|------------------------|
+| **Effects**    | Next.next(model, effects) | Next.dispatch(effects) |
+| **No Effects** | Next.next(model)          | Next.noChange()        |
 
 This enables us to say either that nothing should happen (no new model, no effects) or that we only want to dispatch some effects (no new model, but some effects). To do this you use `Next.noChange()` or `Next.dispatch(effects(...))` respectively. We don't make any changes to the model in the less-than-zero case, so let's change the update function to use `dispatch(effects(...))`:
 
