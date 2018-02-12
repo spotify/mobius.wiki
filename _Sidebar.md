@@ -6,9 +6,9 @@
 
 **Getting Started**
 1. [Creating a loop](Creating-a-loop)
-1. [Configuring a MobiusLoop](Configuring-a-MobiusLoop)
 1. [Mobius and RxJava](Mobius-and-RxJava)
 1. [Mobius and Android](Mobius-and-Android)
+1. [Configuring a MobiusLoop](Configuring-a-MobiusLoop)
 
 **Reference Guide**
 - [Mobius Loop](Mobius-Loop)
