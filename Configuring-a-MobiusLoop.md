@@ -8,7 +8,7 @@ MobiusLoop<Model, Event, Effect> loop =
 
 This means providing only the mandatory parameters (an Update function and an Effect handler) of a [`MobiusLoop`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/MobiusLoop.html), and using default values for the rest. This section describes what the optional parameters are and how to configure them.
 
-Previously, we've immediately started the loop by the call to `startFrom(...)`. If we don't call it, we instead get a `MobiusLoop.Builder<M, E, F>`:
+Previously, we've immediately started the loop by the call to `startFrom(...)`. If we don't call it, we instead get a [`MobiusLoop.Builder<M, E, F>`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/MobiusLoop.Builder.html):
 
 ```java
 MobiusLoop.Builder<Integer, Event, Effect> loopBuilder =
@@ -17,7 +17,7 @@ MobiusLoop.Builder<Integer, Event, Effect> loopBuilder =
 
 (`RxMobius.loop()` also returns a `MobiusLoop.Builder<M, E, F>`)
 
-The builder enables us to configure the loop before we start it. It's an immutable object, so it's therefore safe to share and reuse it to start several loops from the same configuration. If you pass it around as a dependency, consider upcasting it to `MobiusLoop.Factory`, which is the interface that contains only `startFrom(...)`. This enables dependents to start new loops but not create new configurations based on the old one.
+The builder enables us to configure the loop before we start it. It's an immutable object, so it's therefore safe to share and reuse it to start several loops from the same configuration. If you pass it around as a dependency, consider upcasting it to [`MobiusLoop.Factory`](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/MobiusLoop.Factory.html), which is the interface that contains only `startFrom(...)`. This enables dependents to start new loops but not create new configurations based on the old one.
 
 Here's what you can configure in `MobiusLoop.Builder` - details of each item are described below:
 
