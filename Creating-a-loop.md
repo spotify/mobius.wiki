@@ -29,7 +29,7 @@ MobiusLoop<Integer, Event, ?> loop =
             .startFrom(2);
 ```
 
-This creates a loop that starts the counter at 2. Before sending events to the loop, we need to add an observer, so that we can see how the counter changes:
+This creates a loop that starts the counter at 2. Before sending events to the loop, we need to [add an observer](https://javadoc.io/page/com.spotify.mobius/mobius-core/latest/com/spotify/mobius/MobiusLoop.html#observe-com.spotify.mobius.functions.Consumer-), so that we can see how the counter changes:
 
 ```java
 loop.observe(counter -> System.out.println(counter));
