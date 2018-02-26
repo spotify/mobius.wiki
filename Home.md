@@ -1,3 +1,5 @@
+![](https://github.com/spotify/mobius/wiki/mobius-logo-web.png)
+
 Mobius is a functional reactive framework for managing state evolution and side-effects, with add-ons for connecting to Android UIs and RxJava Observables. It emphasizes separation of concerns, testability, and isolating stateful parts of the code.
 
 To learn more, start with reading the [Concepts](Concepts) overview.
