@@ -185,7 +185,7 @@ static Next<Model, Effect> update(Model model, Event event) {
 
         Task oldTask = model.tasks().get(index);
         Task newTask = oldTask.toBuilder()
-            .completed(completeChanged.completed())
+            .complete(completeChanged.complete())
             .build();
 
         List<Task> newTasks = new ArrayList<>();
@@ -211,7 +211,7 @@ A lot of the noise is due to us working with immutable objects, but it doesn’t
 
 This is merely mechanical juggling of data - what we’re really trying to say is:
 
-- Change `completed` of the task at position `index`.
+- Change `complete` of the task at position `index`.
 
 In other words, we’d like our update function to look like this:
 
@@ -224,7 +224,7 @@ static Next<Model, Effect> update(Model model, Event event) {
       completeChanged -> {
         return next(model.withTaskComplete(
             completeChanged.index(),
-            completeChanged.completed()));
+            completeChanged.complete()));
       }
       // ...
   );
