@@ -222,10 +222,9 @@ static Next<Model, Effect> update(Model model, Event event) {
   return event.map(
       // ...
       completeChanged -> {
-        int index = completeChanged.index();
-        boolean completed = completeChanged.completed();
-
-        return next(model.withTaskComplete(index, completed));
+        return next(model.withTaskComplete(
+            completeChanged.index(),
+            completeChanged.completed()));
       }
       // ...
   );
@@ -275,8 +274,7 @@ public abstract class Model {
 
   public Model withTaskComplete(int index, boolean complete) {
     Task oldTask = tasks().get(index); 
-    Task newTask = oldTask.withComplete(complete);
-    return replaceTask(index, newTask);
+    return replaceTask(index, oldTask.withComplete(complete));
   }
 }
 ```
