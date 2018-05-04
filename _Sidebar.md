@@ -3,6 +3,7 @@
 1. [Concepts](Concepts)
 1. [Objectives](Objectives)
 1. [Mobius Workflow](The-Mobius-Workflow)
+1. [FAQ](FAQ)
 
 **Getting Started**
 1. [Creating a loop](Creating-a-loop)
