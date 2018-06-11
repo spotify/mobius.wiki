@@ -153,9 +153,9 @@ After writing individual handlers for all effects, we can then create a subtype 
 ```java
 ObservableTransformer<Effect, Event> rxEffectHandler =
     RxMobius.<Effect, Event>subtypeEffectHandler()
-        .add(Effect.SearchRequest.class, this::handleSearchRequest)
-        .add(Effect.DoTheThing.class, this::handleDoTheThing)
-        .add(Effect.SomethingElse.class, this::handleSomethingElse)
+        .addTransformer(Effect.SearchRequest.class, this::handleSearchRequest)
+        .addConsumer(Effect.ShowErrorMessage.class, view::showErrorMessage, AndroidSchedulers.mainThread())
+        .addAction(Effect.SomethingElse.class, this::handleSomethingElse)
         .build();
 ```
 
