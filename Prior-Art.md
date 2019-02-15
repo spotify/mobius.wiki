@@ -10,7 +10,7 @@ Here's an unordered and incomplete list of related technologies, documents, talk
 - [The Elm Architecture](https://guide.elm-lang.org/architecture/)
 - [Haskell's State Monad](https://wiki.haskell.org/State_Monad)
 - [Andy Matuschak's state machines](https://gist.github.com/andymatuschak/d5f0a8730ad601bcccae97e8398e25b2)
-- [Rx Workflows](https://www.youtube.com/watch?v=KjoMnsc2lPo)
+- [Rx Workflows](https://www.youtube.com/watch?v=KjoMnsc2lPo) and also [open-sourced](https://github.com/square/workflow)
 - [Unidirectional UI architectures](https://staltz.com/unidirectional-user-interface-architectures.html)
 - [Cycle.js](https://cycle.js.org/)
 - [Redux](https://redux.js.org/)
