@@ -1,7 +1,7 @@
 ## Connecting a MobiusLoop to Android
 As discussed when talking about configuration, a `MobiusLoop.Factory` is useful if you want to be able to start the same loop many times from different starting points. One example of this is when using a `MobiusLoop` in Android.
 
-Whether you’re using Activities, Fragments, or some other abstraction, you typically have some concept or restoring state. There may or may not be a saved state available when your component starts, but if there is some saved state, you should start from it instead from starting from a default state. On top of that there is usually pause/resume where you have to pause execution and resume from where you left off.
+Whether you’re using Activities, Fragments, or some other abstraction, you typically have some concept of restoring state. There may or may not be a saved state available when your component starts, but if there is some saved state, you should start from it instead from starting from a default state. On top of that, there is usually pause/resume where you have to pause execution and resume from where you left off.
 
 These cases are examples of starting from different model objects, and the reason why we use `MobiusLoop.Factory` when connecting Mobius to Android. It allows Mobius to keep track of state for you, and create new loops as required.
 
@@ -17,7 +17,7 @@ MobiusLoop.Factory<MyModel, MyEvent, MyEffect> loopFactory =
 
 In this example we hook up the loop factory to a Fragment, but the same pattern applies for other Android components with a lifecycle. We will create a `MobiusLoop.Controller` to help us control the lifecycle of loops, which you normally do by calling `Mobius.controller(...)`.
 
-However in order to get model callbacks on the UI thread we’ll use `MobiusAndroid.controller()` instead. You can find it in the mobius-android module and create it like this:
+However, in order to get model callbacks on the UI thread, we’ll use `MobiusAndroid.controller()` instead. You can find it in the mobius-android module, and create it like this:
 
 ```java
 MobiusLoop.Controller<MyModel, MyEvent> controller =
