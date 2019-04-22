@@ -21,7 +21,7 @@ If there are no Effects, then no Effect objects will be emitted by the Update, a
 
 
 ## Tips for writing the Update function
-- **Start by defining expected behaviours of the Update function**. We recommend a specific modelling flow (see LINK), and that you start by defining the Update function using unit tests. Doing so will help you uncover specification mistakes and corner cases before you spend any time on building out the Update function and, more importantly, the Effect Handlers and the UI.
+- **Start by defining expected behaviours of the Update function**. We recommend a specific [modelling flow](https://github.com/spotify/mobius/wiki/The-Mobius-Workflow), and that you start by defining the Update function using unit tests. Doing so will help you uncover specification mistakes and corner cases before you spend any time on building out the Update function and, more importantly, the Effect Handlers and the UI.
 
 - **Mobius is a FP pattern, but Java is not a FP language**. While the inspiration for Mobius comes from functional programming (FP), writing functional-style code isn’t always the best choice in Java. Sometimes using a for-loop and adding to an array just is easier than using a higher-order transform function and passing it an anonymous class instance. Try to keep your code simple and readable and avoid being too clever.
 
