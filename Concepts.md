@@ -49,7 +49,7 @@ Picking that apart, the method takes a Model with the current state and an Event
 
 The Update function is declarative, in the sense that it declares what should happen, but doesn’t actually do anything itself. It returns a `Next` that describes the desired changes - possibly a new Model, and possibly some Effects that should be executed - but actually changing the Model and executing the Effects happens elsewhere.
 
-For each incoming Event, Mobius invokes the Update function and atomically changes the Model (if needed) before handling the next Event. This sequencing of Events, combined with the immutability of Events, Effects and Models, means that there are no data races in the loop itself.
+For each incoming Event, Mobius invokes the Update function and atomically replaces the Model (if the Update function specifies that a new one is needed) before handling the next Event. This sequencing of Events, combined with the immutability of Events, Effects and Models, means that there are no data races in the loop itself.
 
 ## Starting and resuming a loop
 You frequently need to start things when initialising or resuming a Mobius loop. This can entail firing off requests to load data, etc. Mobius supports two ways for doing this, either through passing in a set of initial effects to `MobiusLoop.startFrom(M model, Set<F> startEffects)`, or through the Init function, which has the following signature:
